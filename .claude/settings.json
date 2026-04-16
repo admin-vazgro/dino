@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(grep -n \"startDate\\\\|endDate\\\\|search.*contains\\\\|cursor\" /Users/rohith/Desktop/PROJECTS/loaditup/src/server/routers/*.ts)",
+      "Bash(grep -n \"imageUrl\\\\|coverImage\\\\|upload\\\\|file\\\\|multer\" /Users/rohith/Desktop/PROJECTS/loaditup/src/server/routers/*.ts)"
+    ]
+  }
+}
