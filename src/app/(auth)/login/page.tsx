@@ -1,14 +1,15 @@
 "use client"
 
-import { useState } from "react"
+import { useState, Suspense } from "react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { useSearchParams } from "next/navigation"
 import { signIn } from "next-auth/react"
 import { Button, Input, Card } from "@/components/ui"
-import { ChefHat, Mail, Lock, Loader2 } from "lucide-react"
+import { ChefHat, Loader2 } from "lucide-react"
 
-export default function LoginPage() {
-  const router = useRouter()
+function LoginForm() {
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams.get("callbackUrl") || "/home"
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
@@ -26,13 +27,10 @@ export default function LoginPage() {
         redirect: false,
       })
 
-      console.log("Login result:", result)
-
       if (result?.error) {
         setError("Invalid email or password")
       } else {
-        // Force a hard navigation to ensure session is set
-        window.location.href = "/home"
+        window.location.href = callbackUrl
       }
     } catch (err) {
       console.error("Login error:", err)
@@ -43,7 +41,7 @@ export default function LoginPage() {
   }
 
   const handleGoogleLogin = () => {
-    signIn("google", { callbackUrl: "/home" })
+    signIn("google", { callbackUrl })
   }
 
   return (
@@ -138,5 +136,17 @@ export default function LoginPage() {
         </p>
       </Card>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="w-8 h-8 border-2 border-gray-900 border-t-transparent rounded-full animate-spin" />
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   )
 }

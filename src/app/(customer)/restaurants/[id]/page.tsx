@@ -88,7 +88,12 @@ export default function RestaurantPage() {
     if (bookDate) p.set("date", bookDate)
     if (bookTime) p.set("time", bookTime)
     p.set("guests", String(guestCount))
-    router.push(`/book/${restaurantId}?${p.toString()}`)
+    const bookingUrl = `/book/${restaurantId}?${p.toString()}`
+    if (!session) {
+      router.push(`/login?callbackUrl=${encodeURIComponent(bookingUrl)}`)
+      return
+    }
+    router.push(bookingUrl)
   }
 
   const allFeatures = [...occasionTags, ...cuisineTags.map(t => `${t} cuisine`)]
